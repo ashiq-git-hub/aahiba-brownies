@@ -93,14 +93,6 @@ export function HomepageContent() {
               <span className="italic text-[#68432f]">crafted to savor.</span>
             </h1>
 
-            <p className="max-w-[44ch] text-[clamp(0.9375rem,1.4vw,1rem)] leading-relaxed text-[#68432f]">
-              Small-batch cocoa brownies from{" "}
-              <span className="font-medium text-[#24150f]">
-                {BUSINESS_CONFIG.brandName}
-              </span>
-              . Delicate crackled crust, dense velvety center, and six handcrafted varieties.
-            </p>
-
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <Link
                 href="/menu"

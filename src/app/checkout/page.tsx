@@ -56,19 +56,6 @@ export default function CheckoutPage() {
 
   const validation = useMemo(() => validateCheckoutOrder(form, items), [form, items]);
 
-  const previewMessage = useMemo(() => {
-    if (!orderId || items.length === 0) return "";
-    return formatWhatsAppOrderMessage({
-      orderId,
-      items,
-      totalAmount: subtotal,
-      form: {
-        ...form,
-        customerName: form.customerName.trim() || "Customer",
-      },
-    });
-  }, [orderId, items, subtotal, form]);
-
   const handleOrderNow = (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitAttempted(true);
@@ -268,20 +255,6 @@ export default function CheckoutPage() {
                   {formatINR(subtotal)}
                 </span>
               </div>
-            </div>
-
-            <div className="rounded-2xl border border-[#24150f]/8 bg-[#efe7dc] p-4 sm:p-5">
-              <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                <h3 className="text-[11px] font-semibold tracking-[0.14em] text-[#68432f] uppercase">
-                  WhatsApp Message Preview
-                </h3>
-                <span className="text-[11px] text-[#68432f]">
-                  To: {BUSINESS_CONFIG.whatsapp.displayNumber}
-                </span>
-              </div>
-              <pre className="max-h-64 overflow-y-auto whitespace-pre-wrap break-words rounded-xl border border-[#24150f]/8 bg-white/85 p-3.5 font-mono text-xs leading-relaxed text-[#382016]">
-                {previewMessage}
-              </pre>
             </div>
           </div>
 

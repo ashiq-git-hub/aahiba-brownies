@@ -107,7 +107,7 @@ export function HomepageContent() {
                 className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-full border border-[#24150f]/15 bg-white/75 px-6 py-3 text-sm font-medium text-[#24150f] transition-all duration-200 hover:bg-white active:scale-[0.98] sm:flex-none"
               >
                 <Sparkles className="h-4 w-4 text-[#b98b59]" />
-                Customize in 3D
+                Customize Your Own Brownie
               </Link>
             </div>
           </motion.div>

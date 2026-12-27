@@ -145,7 +145,7 @@ export default function CheckoutPage() {
               className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[#24150f]/15 bg-[#f7f3ec] px-6 py-3 text-sm font-medium text-[#24150f] hover:bg-[#efe7dc]"
             >
               <Sparkles className="h-4 w-4 text-[#b98b59]" />
-              Customize in 3D
+              Customize Your Own Brownie
             </Link>
           </div>
         </div>

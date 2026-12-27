@@ -195,7 +195,7 @@ export default function MenuPage() {
             className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#24150f]/15 bg-white/80 px-4 py-2.5 text-xs font-medium text-[#24150f] transition-colors hover:bg-white"
           >
             <Sparkles className="h-3.5 w-3.5 text-[#b98b59]" />
-            Customize in 3D
+            Customize Your Own Brownie
           </Link>
 
           {totalItems > 0 && (

@@ -1,0 +1,8 @@
+# RFC 9116 security.txt — Aahiba Brownies
+# Replace Contact and Policy placeholders once a custom domain & security inbox are provisioned.
+Contact: mailto:security-placeholder@example.invalid
+Contact: https://wa.me/919994891023
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: en
+# Canonical: https://YOUR-DOMAIN.example/.well-known/security.txt
+# Policy: https://YOUR-DOMAIN.example/security-policy

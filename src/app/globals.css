@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+}
+
+:root {
+  --porcelain: #f7f3ec;
+  --ivory: #efe7dc;
+  --espresso: #24150f;
+  --deep-chocolate: #382016;
+  --cocoa: #68432f;
+  --caramel: #b98b59;
+  --champagne: #d9c19b;
+  --stone-grey: #a69b90;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--porcelain);
+  color: var(--espresso);
+}
+
+body {
+  background-color: var(--porcelain);
+  color: var(--espresso);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* iPhone-inspired layered frosted glass surfaces (used selectively on floating UI) */
+.glass-light {
+  background: rgba(247, 243, 236, 0.72);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    0 12px 32px -10px rgba(36, 21, 15, 0.12);
+}
+
+.glass-light-scrolled {
+  background: rgba(247, 243, 236, 0.84);
+  backdrop-filter: blur(26px) saturate(175%);
+  -webkit-backdrop-filter: blur(26px) saturate(175%);
+  border: 1px solid rgba(36, 21, 15, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.82),
+    0 18px 40px -12px rgba(36, 21, 15, 0.16);
+}
+
+.glass-dark {
+  background: rgba(36, 21, 15, 0.76);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 16px 38px -12px rgba(15, 8, 5, 0.35);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #efe7dc;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c7bdb1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #68432f;
+}

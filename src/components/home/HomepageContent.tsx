@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
@@ -20,6 +21,7 @@ import { formatINR } from "@/lib/pricing";
 import { useBrownieStore } from "@/store/brownieStore";
 
 export function HomepageContent() {
+  const router = useRouter();
   const addMenuToCart = useBrownieStore((s) => s.addMenuToCart);
   const setCartOpen = useBrownieStore((s) => s.setCartOpen);
 
@@ -29,16 +31,9 @@ export function HomepageContent() {
   const [plainAdded, setPlainAdded] = useState(false);
 
   const [activeVarietyIdx, setActiveVarietyIdx] = useState(0);
-  const [selectedVariantByIdx, setSelectedVariantByIdx] = useState<Record<number, string>>({});
-  const [qtyByIdx, setQtyByIdx] = useState<Record<number, number>>({});
-  const [addedVarietyId, setAddedVarietyId] = useState<string | null>(null);
 
   const activeProduct = MENU_PRODUCTS[activeVarietyIdx];
-  const activeVariantId =
-    selectedVariantByIdx[activeVarietyIdx] ?? activeProduct.variants[0].id;
-  const activeVariant =
-    activeProduct.variants.find((v) => v.id === activeVariantId) ?? activeProduct.variants[0];
-  const activeQty = qtyByIdx[activeVarietyIdx] ?? 1;
+  const activeVariant = activeProduct.variants[0];
 
   const plainVariant =
     plainProduct.variants.find((v) => v.id === plainVariantId) ?? plainProduct.variants[0];
@@ -50,11 +45,12 @@ export function HomepageContent() {
     window.setTimeout(() => setPlainAdded(false), 1800);
   };
 
-  const handleAddActiveVariety = () => {
-    addMenuToCart(activeProduct, activeVariant.id, activeQty);
-    setAddedVarietyId(activeProduct.id);
-    setCartOpen(true);
-    window.setTimeout(() => setAddedVarietyId(null), 1800);
+  const handleOrderVariety = (productIndex: number) => {
+    const product = MENU_PRODUCTS[productIndex];
+    const defaultVariant = product.variants[0];
+    addMenuToCart(product, defaultVariant.id, 1);
+    setCartOpen(false);
+    router.push("/checkout");
   };
 
   const waHref = `https://wa.me/${BUSINESS_CONFIG.whatsapp.rawDigits}`;
@@ -275,8 +271,8 @@ export function HomepageContent() {
         </div>
 
         <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
-          {/* Live Crossfading Editorial Image */}
-          <div className="lg:sticky lg:top-24 lg:col-span-5">
+          {/* Desktop Sticky Crossfading Editorial Image (Mobile shows photo inside active block) */}
+          <div className="hidden lg:sticky lg:top-24 lg:col-span-5 lg:block">
             <div className="relative overflow-hidden rounded-2xl bg-[#efe7dc] shadow-[0_20px_50px_-15px_rgba(36,21,15,0.14)]">
               <AnimatePresence mode="wait">
                 <motion.img
@@ -287,20 +283,22 @@ export function HomepageContent() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0.4 }}
                   transition={{ duration: MOTION_TIMING.hover, ease: EASE_SMOOTH }}
-                  className="aspect-[16/11] w-full object-cover sm:aspect-[4/4.4]"
+                  className="aspect-[4/4.4] w-full object-cover"
                 />
               </AnimatePresence>
 
-              <div className="glass-light absolute right-3 bottom-3 left-3 rounded-xl px-3.5 py-2.5 sm:right-4 sm:bottom-4 sm:left-4 sm:px-4 sm:py-3">
-                <div className="flex items-baseline justify-between gap-2">
-                  <p className="truncate font-serif text-lg text-[#24150f] sm:text-xl">
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-gradient-to-t from-[#1b0e09]/85 via-[#1b0e09]/40 to-transparent px-5 pt-12 pb-4">
+                <div className="min-w-0">
+                  <p className="truncate font-serif text-xl text-[#f7f3ec]">
                     {activeProduct.name}
                   </p>
-                  <span className="shrink-0 text-sm font-semibold text-[#24150f] tabular-nums">
-                    {formatINR(activeVariant.price)}
-                  </span>
+                  <p className="mt-0.5 truncate text-xs text-[#efe7dc]/80">
+                    {activeProduct.tagline}
+                  </p>
                 </div>
-                <p className="mt-0.5 truncate text-xs text-[#68432f]">{activeProduct.tagline}</p>
+                <span className="shrink-0 font-serif text-2xl text-[#f7f3ec] tabular-nums">
+                  {formatINR(activeVariant.price)}
+                </span>
               </div>
             </div>
           </div>
@@ -309,10 +307,7 @@ export function HomepageContent() {
           <div className="divide-y divide-[#24150f]/10 border-y border-[#24150f]/10 lg:col-span-7">
             {MENU_PRODUCTS.map((product, idx) => {
               const isSelected = idx === activeVarietyIdx;
-              const vId = selectedVariantByIdx[idx] ?? product.variants[0].id;
-              const variant =
-                product.variants.find((v) => v.id === vId) ?? product.variants[0];
-              const isAdded = addedVarietyId === product.id;
+              const variant = product.variants[0];
 
               return (
                 <div
@@ -358,90 +353,29 @@ export function HomepageContent() {
                         className="overflow-hidden"
                       >
                         <div className="space-y-4 px-3 pb-5 sm:px-5 sm:pl-12">
+                          {/* Inline Photo inside the active block on mobile/tablet */}
+                          <div className="overflow-hidden rounded-xl bg-[#efe7dc] lg:hidden">
+                            <img
+                              src={product.image}
+                              alt={product.name}
+                              className="aspect-[16/10] w-full object-cover"
+                            />
+                          </div>
+
                           <p className="max-w-[52ch] text-sm leading-relaxed text-[#68432f]">
                             {product.description}
                           </p>
 
-                          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-                            {/* Pack Size Segmented Pill */}
-                            <div className="inline-flex w-full rounded-full bg-white/85 p-1 shadow-2xs sm:w-auto">
-                              {product.variants.map((v) => (
-                                <button
-                                  key={v.id}
-                                  type="button"
-                                  onClick={() =>
-                                    setSelectedVariantByIdx((s) => ({
-                                      ...s,
-                                      [idx]: v.id,
-                                    }))
-                                  }
-                                  className={`min-h-[38px] flex-1 rounded-full px-3 py-1.5 text-xs font-medium transition-colors sm:flex-none ${
-                                    v.id === variant.id
-                                      ? "bg-[#24150f] text-[#f7f3ec]"
-                                      : "text-[#68432f] hover:text-[#24150f]"
-                                  }`}
-                                >
-                                  {v.weightOrCount} • {formatINR(v.price)}
-                                </button>
-                              ))}
-                            </div>
-
-                            <div className="flex flex-wrap items-center gap-2">
-                              <div className="inline-flex items-center rounded-full border border-[#24150f]/12 bg-white/85 p-0.5">
-                                <button
-                                  type="button"
-                                  aria-label="Decrease quantity"
-                                  onClick={() =>
-                                    setQtyByIdx((q) => ({
-                                      ...q,
-                                      [idx]: Math.max(1, (q[idx] ?? 1) - 1),
-                                    }))
-                                  }
-                                  className="flex h-10 w-10 items-center justify-center rounded-full text-[#382016] hover:bg-[#efe7dc] sm:h-8 sm:w-8"
-                                >
-                                  <Minus className="h-3.5 w-3.5" />
-                                </button>
-                                <span className="min-w-6 text-center text-xs font-semibold tabular-nums">
-                                  {activeQty}
-                                </span>
-                                <button
-                                  type="button"
-                                  aria-label="Increase quantity"
-                                  onClick={() =>
-                                    setQtyByIdx((q) => ({
-                                      ...q,
-                                      [idx]: Math.min(50, (q[idx] ?? 1) + 1),
-                                    }))
-                                  }
-                                  className="flex h-10 w-10 items-center justify-center rounded-full text-[#382016] hover:bg-[#efe7dc] sm:h-8 sm:w-8"
-                                >
-                                  <Plus className="h-3.5 w-3.5" />
-                                </button>
-                              </div>
-
-                              <button
-                                type="button"
-                                onClick={handleAddActiveVariety}
-                                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-full bg-[#24150f] px-4 py-2 text-xs font-medium text-[#f7f3ec] transition-all duration-200 hover:bg-[#382016] active:scale-[0.97] sm:min-h-[38px] sm:flex-none"
-                              >
-                                {isAdded ? (
-                                  <>
-                                    <Check className="h-3.5 w-3.5" />
-                                    Added
-                                  </>
-                                ) : (
-                                  <>Add • {formatINR(variant.price * activeQty)}</>
-                                )}
-                              </button>
-
-                              <Link
-                                href={`/studio?variety=${product.varietyId}`}
-                                className="inline-flex min-h-[44px] items-center justify-center gap-1 rounded-full border border-[#24150f]/15 bg-white/85 px-3.5 py-2 text-xs font-medium text-[#24150f] transition-colors hover:bg-white sm:min-h-[38px]"
-                              >
-                                <Sparkles className="h-3.5 w-3.5 text-[#b98b59]" />
-                                Customize
-                              </Link>
-                            </div>
+                          <div>
+                            <button
+                              type="button"
+                              onClick={() => handleOrderVariety(idx)}
+                              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#24150f] px-6 py-2.5 text-sm font-medium text-[#f7f3ec] transition-all duration-200 hover:bg-[#382016] active:scale-[0.98] sm:w-auto"
+                            >
+                              <ShoppingBag className="h-4 w-4" />
+                              Order Now
+                              <ArrowRight className="h-4 w-4" />
+                            </button>
                           </div>
                         </div>
                       </motion.div>

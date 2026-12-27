@@ -137,20 +137,20 @@ export function HomepageContent() {
                 alt="Stacked Aahiba fudge brownies with rich dark chocolate ganache pour"
                 className="aspect-[4/4.3] w-full object-cover transition-transform duration-700 hover:scale-[1.02] sm:aspect-[4/4.5]"
               />
-              <div className="glass-light absolute right-3 bottom-3 left-3 flex items-center justify-between rounded-xl px-3.5 py-2.5 sm:right-4 sm:bottom-4 sm:left-4 sm:px-4 sm:py-3">
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-gradient-to-t from-[#1b0e09]/85 via-[#1b0e09]/45 to-transparent px-4 pt-12 pb-4 sm:px-6 sm:pb-5">
                 <div className="min-w-0">
-                  <p className="truncate text-xs font-semibold text-[#24150f]">
+                  <p className="truncate text-[11px] font-semibold tracking-[0.14em] text-[#d9c19b] uppercase">
                     {BUSINESS_CONFIG.brandName}
                   </p>
-                  <p className="truncate text-[11px] text-[#68432f]">
+                  <p className="mt-0.5 truncate text-xs text-[#f7f3ec]/85">
                     {BUSINESS_CONFIG.tagline} • 6 Varieties
                   </p>
                 </div>
-                <div className="shrink-0 pl-2 text-right">
-                  <span className="block text-[10px] font-medium tracking-wider text-[#68432f] uppercase">
-                    From
+                <div className="shrink-0 text-right">
+                  <span className="block text-[10px] font-medium tracking-[0.14em] text-[#d9c19b]/90 uppercase">
+                    Starting From
                   </span>
-                  <span className="font-serif text-xl text-[#24150f] tabular-nums">
+                  <span className="font-serif text-2xl leading-none text-[#f7f3ec] tabular-nums">
                     ₹40
                   </span>
                 </div>

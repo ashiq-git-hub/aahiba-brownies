@@ -141,7 +141,7 @@ function MenuProductCard({ product, index }: { product: MenuProduct; index: numb
               ) : (
                 <>
                   <ShoppingBag className="h-3.5 w-3.5" />
-                  Add to Bag
+                  Order Now
                 </>
               )}
             </button>

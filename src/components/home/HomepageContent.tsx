@@ -89,20 +89,20 @@ export function HomepageContent() {
               <span className="italic text-[#68432f]">crafted to savor.</span>
             </h1>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-col items-stretch gap-2.5 pt-1 sm:flex-row sm:items-center sm:gap-3">
               <Link
                 href="/menu"
-                className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-full bg-[#24150f] px-6 py-3 text-sm font-medium text-[#f7f3ec] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#382016] active:scale-[0.98] sm:flex-none"
+                className="inline-flex h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#24150f] px-5 text-[13px] font-medium text-[#f7f3ec] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#382016] active:scale-[0.98] sm:h-11 sm:w-auto sm:px-6 sm:text-sm"
               >
                 Explore Menu
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4 shrink-0" />
               </Link>
 
               <Link
                 href="/studio"
-                className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-full border border-[#24150f]/15 bg-white/75 px-6 py-3 text-sm font-medium text-[#24150f] transition-all duration-200 hover:bg-white active:scale-[0.98] sm:flex-none"
+                className="inline-flex h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[#24150f]/15 bg-white/80 px-5 text-[13px] font-medium text-[#24150f] transition-all duration-200 hover:bg-white active:scale-[0.98] sm:h-11 sm:w-auto sm:px-6 sm:text-sm"
               >
-                <Sparkles className="h-4 w-4 text-[#b98b59]" />
+                <Sparkles className="h-4 w-4 shrink-0 text-[#b98b59]" />
                 Customize Your Own Brownie
               </Link>
             </div>
